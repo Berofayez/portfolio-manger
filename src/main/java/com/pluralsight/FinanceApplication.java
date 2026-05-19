@@ -1,17 +1,24 @@
 package com.pluralsight;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import com.pluralsight.finance.*;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+import java.util.ArrayList;
+public class FinanceApplication {
+    static void main() {
+        BankAccount account1 = new BankAccount("Pam","123", 12500);
+        Valuable account2 = new BankAccount( "Gary", "456", 1500);
+// try to deposit money into both accounts -> not working for Valuable
+        account1.deposit(100);
+        account2.getValue();
+
+
+        Portfolio portfolio = new Portfolio("life", "Abeer");
+
+        portfolio.add(new House("A", 12, 2010, 2000, 2));
+        portfolio.add(new House("B", 12, 2010, 1000, 2));
+        portfolio.add(new Gold("ring", 100, 200));
+
+        System.out.println("The Least valuable asset is " + portfolio.getLeastValuable());
+        System.out.println("The Most valuable asset is " + portfolio.getMostValuable());
     }
 }
